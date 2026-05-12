@@ -1,0 +1,194 @@
+server:
+  port: 8888
+
+plc:
+  server:
+    host: "0.0.0.0"
+    port: 5020
+    maxConnections: 50
+  
+  # 寄存器配置
+  registers:
+    # 保持寄存器 (Holding Registers) - 0xxxx
+    holding:
+      - address: 0
+        name: "Temperature_1"
+        type: "float"  # float, int, bool
+        initialValue: 25.0
+        minValue: -50.0
+        maxValue: 150.0
+        simulation: "sine"  # sine, random, fixed, increment, triangle
+        interval: 1000  # ms
+        
+      - address: 2
+        name: "Temperature_2"
+        type: "float"
+        initialValue: 30.0
+        minValue: 0.0
+        maxValue: 100.0
+        simulation: "random"
+        interval: 500
+        
+      - address: 4
+        name: "Pressure"
+        type: "float"
+        initialValue: 101.325
+        minValue: 50.0
+        maxValue: 200.0
+        simulation: "sine"
+        interval: 2000
+        amplitude: 10.0
+        
+      - address: 6
+        name: "Flow_Rate"
+        type: "float"
+        initialValue: 50.0
+        minValue: 0.0
+        maxValue: 100.0
+        simulation: "triangle"
+        interval: 3000
+        
+      - address: 8
+        name: "Humidity"
+        type: "float"
+        initialValue: 60.0
+        minValue: 0.0
+        maxValue: 100.0
+        simulation: "random"
+        interval: 1000
+        
+      - address: 10
+        name: "Power_KW"
+        type: "float"
+        initialValue: 0.0
+        minValue: 0.0
+        maxValue: 1000.0
+        simulation: "increment"
+        interval: 100
+        step: 0.5
+        
+      - address: 12
+        name: "Counter_A"
+        type: "int"
+        initialValue: 0
+        minValue: 0
+        maxValue: 10000
+        simulation: "increment"
+        interval: 1000
+        step: 1
+        
+      - address: 14
+        name: "Counter_B"
+        type: "int"
+        initialValue: 1000
+        minValue: 0
+        maxValue: 10000
+        simulation: "increment"
+        interval: 500
+        step: 5
+        
+    # 输入寄存器 (Input Registers) - 3xxxx
+    input:
+      - address: 0
+        name: "AI_Temperature"
+        type: "int"
+        initialValue: 250  # 25.0°C (scaled by 10)
+        minValue: -500
+        maxValue: 1500
+        simulation: "sine"
+        interval: 1000
+        
+      - address: 1
+        name: "AI_Pressure"
+        type: "int"
+        initialValue: 1013  # 101.3 kPa
+        minValue: 0
+        maxValue: 2000
+        simulation: "random"
+        interval: 500
+        
+      - address: 2
+        name: "AI_Flow"
+        type: "int"
+        initialValue: 500
+        minValue: 0
+        maxValue: 1000
+        simulation: "sine"
+        interval: 2000
+        
+    # 线圈 (Coils) - 0xxxx
+    coil:
+      - address: 0
+        name: "Motor_Start"
+        type: "bool"
+        initialValue: false
+        simulation: "fixed"
+        
+      - address: 1
+        name: "Motor_Run"
+        type: "bool"
+        initialValue: true
+        simulation: "fixed"
+        
+      - address: 2
+        name: "Valve_Open"
+        type: "bool"
+        initialValue: false
+        simulation: "toggle"
+        interval: 2000  # 每2秒切换一次
+        
+      - address: 3
+        name: "Alarm_Reset"
+        type: "bool"
+        initialValue: false
+        simulation: "fixed"
+        
+      - address: 4
+        name: "Auto_Mode"
+        type: "bool"
+        initialValue: true
+        simulation: "fixed"
+        
+    # 离散输入 (Discrete Inputs) - 1xxxx
+    discreteInput:
+      - address: 0
+        name: "LS_Level_High"
+        type: "bool"
+        initialValue: false
+        simulation: "sine"
+        interval: 5000
+        
+      - address: 1
+        name: "LS_Level_Low"
+        type: "bool"
+        initialValue: true
+        simulation: "sine"
+        interval: 5000
+        
+      - address: 2
+        name: "PS_Pressure_High"
+        type: "bool"
+        initialValue: false
+        simulation: "random"
+        interval: 3000
+        
+      - address: 3
+        name: "PS_Pressure_Low"
+        type: "bool"
+        initialValue: false
+        simulation: "random"
+        interval: 3000
+        
+      - address: 4
+        name: "Emergency_Stop"
+        type: "bool"
+        initialValue: false
+        simulation: "fixed"
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.industrial.plc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

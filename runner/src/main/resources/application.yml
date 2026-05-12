@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: industrial-lowcode-platform
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
+# 应用配置
+app:
+  # 数据存储路径配置
+  data-path: ./data
+  device-data-path: ./data/devices
+  workflow-data-path: ./data/workflows
+  variable-data-path: ./data/variables
+
+  # 设备默认配置
+  device:
+    default-timeout: 5000
+    max-retry-count: 3
+    auto-reconnect: true
+    connection-pool-size: 10
+
+  # 流程引擎配置
+  flow:
+    # 数据存储路径
+    data-path: ./data/projects
+    # 执行记录存储路径
+    execution-record-path: ./data/execution-records
+    # 循环执行检查间隔（毫秒）
+    loop-check-interval: 5000
+    # 循环流程执行间隔（毫秒），防止执行过快导致线程池爆炸
+    loop-execution-interval: 100
+    # 执行线程池核心大小
+    executor-core-pool-size: 10
+    # 执行线程池最大大小
+    executor-max-pool-size: 50
+    # 执行线程池队列容量
+    executor-queue-capacity: 1000
+    # 执行线程池空闲保活时间（秒）
+    executor-keep-alive-seconds: 60
+    # WebSocket推送超时时间（毫秒）
+    websocket-push-timeout: 5000
+
+  # MQTT默认配置
+  mqtt:
+    default-broker: tcp://localhost:1883
+    default-qos: 1
+    keep-alive: 60
+    timeout: 30000
+    max-reconnect-attempts: 10
+
+  # TCP默认配置
+  tcp:
+    default-host: "127.0.0.1"
+    default-port: 502
+    default-encoding: "UTF-8"
+    default-timeout: 5000
+
+  # HTTP默认配置
+  http:
+    default-url: "http://localhost"
+    default-timeout: 30000
+
+  # Modbus默认配置
+  modbus:
+    default-port: 502
+    default-baud-rate: 9600
+    default-unit-id: 1
+    default-timeout: 5000
+    default-host: "127.0.0.1"
+
+  # 日志配置
+  log:
+    debug-enabled: false
+    retention-days: 30
+    max-file-size: 100
+    max-backup-index: 10
+
+  # WebSocket统一配置
+  websocket:
+    # 允许的来源模式 (* 表示允许所有，可设置具体域名如 http://localhost:3000)
+    allowed-origin-pattern: "*"
+
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.industrial: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
